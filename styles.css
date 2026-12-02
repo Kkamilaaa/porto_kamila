@@ -16,7 +16,7 @@ button:disabled,
   pointer-events: none;
 }
 
-/* 1. Twinkling Starfield Background (Exclusively in Dark Mode) */
+/* 1. Ambient Twinkling Starfield / Warm Golden Lights (Both Light & Dark Mode) */
 .starfield-canvas {
   position: fixed;
   inset: 0;
@@ -24,21 +24,8 @@ button:disabled,
   height: 100%;
   pointer-events: none;
   z-index: var(--z-stars);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.6s var(--ease-out), visibility 0.6s;
-}
-
-[data-mode="dark"] .starfield-canvas {
   opacity: 1;
   visibility: visible;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-mode="light"]) .starfield-canvas {
-    opacity: 1;
-    visibility: visible;
-  }
 }
 
 /* 2. Interactive Blue Cursor Spotlight & Firefly/Sparkle Trail */
@@ -1959,6 +1946,496 @@ main {
   margin-top: var(--space-md);
 }
 
+/* GITHUB SHOWCASE: Carousel of Featured Projects + Bare Folder Archive */
+.gh-feature-card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap-columns);
+  align-items: center;
+  color: var(--color-ink);
+}
+
+.gh-feature-card__media {
+  position: relative;
+  height: 320px;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+/* Scrollable Web Preview Inside Media Frame */
+.gh-media-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent-border) transparent;
+}
+
+.gh-media-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gh-media-hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: var(--z-raised);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: oklch(15% 0.03 252 / 0.72);
+  border: 1px solid oklch(95% 0.01 240 / 0.24);
+  color: var(--color-poster-ink);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Horizontal Multi-Photo Slider Inside Android Media Frame */
+.gh-media-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.gh-media-slider__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.gh-media-slider__slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.gh-media-slider__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gh-media-slide-phone {
+  width: 100%;
+  height: 100%;
+  padding: 10px 44px 34px;
+  display: flex;
+  justify-content: center;
+  background: var(--color-paper-2);
+}
+
+.gh-media-slide-phone__frame {
+  width: 100%;
+  max-width: 215px;
+  height: 100%;
+  border-radius: 14px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  background: #ffffff;
+  border: var(--rule-hair) solid var(--color-rule);
+  box-shadow: 0 8px 22px -6px oklch(16% 0.04 250 / 0.16);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent-border) transparent;
+}
+
+.gh-media-slide-phone__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: initial;
+}
+
+.gh-media-slide-contain {
+  width: 100%;
+  height: 100%;
+  padding: 16px 46px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.gh-media-slide-contain img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gh-media-slider__btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-raised);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid oklch(95% 0.01 240 / 0.28);
+  background: oklch(16% 0.03 252 / 0.68);
+  color: var(--color-poster-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.gh-media-slider__btn:hover {
+  background: var(--color-accent);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.gh-media-slider__btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.gh-media-slider__btn--prev { left: 10px; }
+.gh-media-slider__btn--next { right: 10px; }
+
+.gh-media-slider__btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.gh-media-slider__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: var(--z-raised);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  background: oklch(14% 0.03 252 / 0.58);
+}
+
+.gh-media-slider__dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: oklch(95% 0.01 240 / 0.42);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.gh-media-slider__dot[aria-current="true"] {
+  background: oklch(86% 0.1 236);
+  transform: scale(1.25);
+}
+
+.gh-visual-card {
+  width: 100%;
+  min-height: 100%;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  background:
+    radial-gradient(circle at 86% 18%, oklch(68% 0.14 238 / 0.24) 0%, transparent 56%),
+    linear-gradient(155deg, oklch(21% 0.045 248) 0%, oklch(15% 0.03 255) 100%);
+  color: oklch(96% 0.01 240);
+}
+
+.gh-visual-card--android {
+  padding: var(--space-lg) 48px 44px;
+  background:
+    radial-gradient(circle at 20% 18%, oklch(66% 0.15 242 / 0.3) 0%, transparent 55%),
+    linear-gradient(160deg, oklch(22% 0.05 246) 0%, oklch(14% 0.03 255) 100%);
+}
+
+.gh-visual-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: oklch(82% 0.08 236);
+}
+
+.gh-visual-card__screen-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.1;
+  color: oklch(98% 0.005 240);
+}
+
+.gh-visual-card__nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gh-visual-node {
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: oklch(98% 0.01 240 / 0.1);
+  border: 1px solid oklch(86% 0.06 238 / 0.24);
+  font-family: var(--font-outlier);
+  font-size: 0.7rem;
+  color: oklch(95% 0.01 240);
+}
+
+.gh-visual-card__foot {
+  font-size: var(--text-xs);
+  color: oklch(84% 0.02 245 / 0.88);
+  line-height: 1.5;
+}
+
+.gh-feature-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.gh-feature-card__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.gh-feature-card__slug {
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.gh-feature-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-top: 2px;
+}
+
+.gh-feature-card__desc {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  line-height: 1.65;
+}
+
+.gh-feature-card__actions {
+  margin-top: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Interactive Bare Folder Archive (No Card Box) */
+.repo-archive-sub {
+  margin-top: -10px;
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.repo-folder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.repo-folder-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: var(--space-sm) var(--space-xs);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--color-ink);
+  box-shadow: none;
+  cursor: pointer;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.repo-folder-btn:hover {
+  transform: translateY(-5px);
+}
+
+.repo-folder-icon {
+  width: 100px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-short) var(--ease-out), filter var(--dur-short) var(--ease-out);
+  filter: drop-shadow(0 10px 16px oklch(20% 0.05 250 / 0.14));
+}
+
+.repo-folder-btn:hover .repo-folder-icon,
+.repo-folder-btn[aria-expanded="true"] .repo-folder-icon {
+  transform: scale(1.08);
+  filter: drop-shadow(0 14px 22px oklch(48% 0.14 242 / 0.28));
+}
+
+.repo-folder-icon svg {
+  width: 96px;
+  height: 78px;
+}
+
+.repo-folder-btn__name {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-ink);
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.repo-folder-btn[aria-expanded="true"] .repo-folder-btn__name {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+.repo-folder-btn__meta {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.repo-folder-panel {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding: var(--space-xl);
+  border-radius: var(--radius-card);
+  background: var(--color-card);
+  border: var(--rule-hair) solid var(--color-accent-border);
+  box-shadow: var(--shadow-card);
+}
+
+.repo-folder-panel[hidden] {
+  display: none !important;
+}
+
+.group-heading--after-folders {
+  margin-top: var(--space-xl);
+}
+
+.repo-folder-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.repo-folder-panel__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.repo-folder-panel__hint {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.repo-file-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+
+.repo-file-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-inner);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  cursor: pointer;
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.repo-file-btn:hover {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  transform: translateY(-1px);
+}
+
+.repo-file-btn__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-card);
+  border: var(--rule-hair) solid var(--color-rule);
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.repo-file-btn__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.repo-file-btn__text {
+  min-width: 0;
+  flex: 1;
+}
+
+.repo-file-btn__name {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.repo-file-btn__slug {
+  display: block;
+  font-family: var(--font-outlier);
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-dialog--repo {
+  max-width: 560px;
+}
+
+.repo-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-top: var(--space-sm);
+}
+
+.repo-modal-actions {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
 /* Responsive Layout */
 @media (max-width: 64rem) {
   .hero {
@@ -1976,8 +2453,13 @@ main {
   .project-card,
   .carousel-slide__grid,
   .cred-grid,
+  .gh-feature-card,
+  .repo-file-grid,
   .modal-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .repo-folder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero__title,
   .hero__lead {
@@ -2025,7 +2507,8 @@ main {
     display: none;
   }
   .orbit-items,
-  .toolkit-summary {
+  .toolkit-summary,
+  .repo-folder-grid {
     grid-template-columns: minmax(0, 1fr);
   }
   .doc-chip {

@@ -1201,6 +1201,87 @@ main {
 
 .project-card__badge {
   margin-top: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Animated Exclamation Mark Fun-Fact Trigger */
+.funfact-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 5px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-amber-border);
+  background: var(--color-amber-soft);
+  color: var(--color-amber-ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.funfact-trigger:hover {
+  transform: translateY(-2px);
+  border-color: oklch(68% 0.16 68);
+  box-shadow: 0 8px 18px -6px oklch(65% 0.17 65 / 0.42);
+}
+
+.funfact-trigger:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.funfact-trigger__icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px -2px oklch(60% 0.18 55 / 0.55);
+  animation: funfactWiggle 2.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.funfact-trigger__icon::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid #F59E0B;
+  opacity: 0;
+  animation: funfactRing 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes funfactWiggle {
+  0%, 62%, 100% { transform: rotate(0deg) scale(1); }
+  68% { transform: rotate(-14deg) scale(1.12); }
+  74% { transform: rotate(14deg) scale(1.14); }
+  80% { transform: rotate(-10deg) scale(1.08); }
+  86% { transform: rotate(8deg) scale(1.04); }
+  92% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes funfactRing {
+  0% { transform: scale(0.85); opacity: 0.78; }
+  70% { transform: scale(1.55); opacity: 0; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .funfact-trigger__icon,
+  .funfact-trigger__icon::after {
+    animation: none;
+  }
 }
 
 .project-card__desc {
@@ -1310,9 +1391,10 @@ main {
 }
 
 .preview-window__screen {
-  aspect-ratio: 16 / 10;
+  position: relative;
+  height: 360px;
   overflow: hidden;
-  background: var(--color-card);
+  background: var(--color-paper-2);
 }
 
 .preview-window__screen img {
@@ -1320,6 +1402,14 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: top center;
+}
+
+.preview-window__screen .gh-media-scroll img,
+.gh-media-slider__slide .gh-media-scroll img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: initial;
 }
 
 /* 5. ORGANIZATIONAL EXPERIENCES: Smooth Horizontal Carousel + Exclusive 3D Photo Flip */
@@ -2420,6 +2510,33 @@ main {
 
 .modal-dialog--repo {
   max-width: 560px;
+}
+
+.modal-dialog--expo {
+  max-width: 860px;
+}
+
+.expo-modal-slider {
+  position: relative;
+  height: 340px;
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.expo-modal-slider .gh-media-slider__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.expo-modal-stats {
+  margin-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
 }
 
 .repo-modal-tags {
